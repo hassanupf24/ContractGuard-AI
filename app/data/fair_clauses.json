@@ -1,0 +1,26 @@
+[
+  {
+    "category": "Indemnification",
+    "clause_text": "Each Party shall defend, indemnify, and hold harmless the other Party, its affiliates, and their respective officers, directors, employees, and agents from and against any third-party claims, liabilities, damages, losses, and expenses, including reasonable attorneys' fees, arising out of or related to the indemnifying Party's gross negligence, willful misconduct, or material breach of this Agreement."
+  },
+  {
+    "category": "Liability",
+    "clause_text": "Except for indemnification obligations and breaches of confidentiality, in no event shall either party's aggregate liability under this agreement exceed the total amounts paid or payable by the Customer to the Provider during the twelve (12) months immediately preceding the event giving rise to the claim."
+  },
+  {
+    "category": "Termination",
+    "clause_text": "Either party may terminate this agreement without cause upon thirty (30) days prior written notice to the other party. Either party may terminate this agreement immediately for cause if the other party materially breaches this agreement and fails to cure such breach within fifteen (15) days after receiving written notice thereof."
+  },
+  {
+    "category": "Force Majeure",
+    "clause_text": "Neither party shall be liable for any failure or delay in performance under this Agreement (other than for delay in the payment of money due and payable hereunder) for causes beyond that party's reasonable control and occurring without that party's fault or negligence, including, but not limited to, acts of God, acts of government, flood, fire, civil unrest, acts of terror, strikes or other labor problems."
+  },
+  {
+    "category": "Governing Law",
+    "clause_text": "This Agreement shall be governed by and construed in accordance with the laws of the State of Delaware, without regard to its conflict of laws principles."
+  },
+  {
+    "category": "Intellectual Property",
+    "clause_text": "Each party shall retain all right, title, and interest in and to its pre-existing intellectual property. Any new intellectual property developed jointly or solely under this Agreement shall belong to the party creating it, unless otherwise explicitly agreed in a separate Statement of Work."
+  }
+]

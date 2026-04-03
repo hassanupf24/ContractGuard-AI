@@ -1,0 +1,51 @@
+version: '3.8'
+
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-contractguard}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-contractguardypass}
+      POSTGRES_DB: ${POSTGRES_DB:-contractguard}
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      # Optionally uncomment the line below to auto-initialize the database with your schema.sql
+      # - ./database/schema.sql:/docker-entrypoint-initdb.d/init.sql
+
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+
+  api:
+    build: .
+    ports:
+      - "8000:8000"
+    volumes:
+      - .:/app
+    environment:
+      - DB_URL=postgresql+asyncpg://${POSTGRES_USER:-contractguard}:${POSTGRES_PASSWORD:-contractguardypass}@db:5432/${POSTGRES_DB:-contractguard}
+      - REDIS_URL=redis://redis:6379/0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+      - SECRET_KEY=${SECRET_KEY:-your_super_secret_jwt_key_here}
+    depends_on:
+      - db
+      - redis
+
+  celery_worker:
+    build: .
+    command: celery -A app.tasks.analysis_pipeline.celery_app worker --loglevel=info
+    volumes:
+      - .:/app
+    environment:
+      - DB_URL=postgresql+asyncpg://${POSTGRES_USER:-contractguard}:${POSTGRES_PASSWORD:-contractguardypass}@db:5432/${POSTGRES_DB:-contractguard}
+      - REDIS_URL=redis://redis:6379/0
+      - OPENAI_API_KEY=${OPENAI_API_KEY}
+    depends_on:
+      - db
+      - redis
+
+volumes:
+  postgres_data:
